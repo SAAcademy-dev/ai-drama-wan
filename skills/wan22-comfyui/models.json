@@ -1,0 +1,35 @@
+{
+  "_readme": "setup_comfyui.mjs 가 읽는 목록. folder 는 ComfyUI models 아래 폴더 이름. 모두 상업 이용 가능한 라이선스만 둔다.",
+  "nodes": [
+    { "id": "ComfyUI-GGUF", "check": "UnetLoaderGGUF", "for": ["i2v", "talk"], "license": "Apache-2.0", "repo": "https://github.com/city96/ComfyUI-GGUF" },
+    { "id": "qwen3-tts-fast", "check": "Qwen3TTSFastLoader", "for": ["tts"], "license": "Apache-2.0", "repo": "https://github.com/YildirimMC/ComfyUI-Qwen3-TTS-Fast" }
+  ],
+  "core_nodes": {
+    "i2v": ["WanImageToVideo", "WanFirstLastFrameToVideo", "KSamplerAdvanced", "CreateVideo", "SaveVideo", "ImageFromBatch"],
+    "talk": ["WanInfiniteTalkToVideo", "ModelPatchLoader", "AudioEncoderLoader", "AudioEncoderEncode", "EmptyAudio", "AudioConcat", "SolidMask", "MaskComposite", "SamplerCustomAdvanced", "CreateVideo", "SaveVideo"],
+    "tts": ["LoadAudio", "SaveAudio", "EmptyAudio"]
+  },
+  "models": [
+    { "name": "wan2.2_i2v_high_noise_14B_Q4_K_M.gguf", "folder": "diffusion_models", "for": ["i2v"], "gb": 9.65, "license": "Apache-2.0 (Wan 2.2)",
+      "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_high_noise_14B_Q4_K_M.gguf" },
+    { "name": "wan2.2_i2v_low_noise_14B_Q4_K_M.gguf", "folder": "diffusion_models", "for": ["i2v"], "gb": 9.65, "license": "Apache-2.0 (Wan 2.2)",
+      "url": "https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/resolve/main/wan2.2_i2v_low_noise_14B_Q4_K_M.gguf" },
+    { "name": "lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors", "folder": "loras", "for": ["i2v"], "gb": 0.37, "license": "Apache-2.0 (lightx2v)",
+      "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors" },
+    { "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "folder": "text_encoders", "for": ["i2v", "talk"], "gb": 6.74, "license": "Apache-2.0 (umT5)",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" },
+    { "name": "wan_2.1_vae.safetensors", "folder": "vae", "for": ["i2v", "talk"], "gb": 0.25, "license": "Apache-2.0 (Wan 2.1)",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors" },
+    { "name": "wan2.1-i2v-14b-480p-Q4_K_M.gguf", "folder": "diffusion_models", "for": ["talk"], "gb": 11.34, "license": "Apache-2.0 (Wan 2.1)",
+      "url": "https://huggingface.co/city96/Wan2.1-I2V-14B-480P-gguf/resolve/main/wan2.1-i2v-14b-480p-Q4_K_M.gguf" },
+    { "name": "wan2.1_infiniteTalk_multi_fp16.safetensors", "folder": "model_patches", "for": ["talk"], "gb": 5.12, "license": "Apache-2.0 (InfiniteTalk)",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/model_patches/wan2.1_infiniteTalk_multi_fp16.safetensors" },
+    { "name": "wav2vec2-chinese-base_fp16.safetensors", "folder": "audio_encoders", "for": ["talk"], "gb": 0.19, "license": "MIT (chinese-wav2vec2-base)",
+      "url": "https://huggingface.co/Kijai/wav2vec2_safetensors/resolve/main/wav2vec2-chinese-base_fp16.safetensors" },
+    { "name": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors", "folder": "loras", "for": ["talk"], "gb": 0.74, "license": "Apache-2.0 (lightx2v)",
+      "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors" }
+  ],
+  "auto_download": [
+    { "name": "Qwen3-TTS 1.7B VoiceDesign / Base", "for": ["tts"], "gb": 8.5, "license": "Apache-2.0", "note": "qwen3-tts-fast 노드가 첫 실행 때 ComfyUI/models/TTS 로 받는다" }
+  ]
+}

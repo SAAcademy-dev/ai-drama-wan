@@ -1,0 +1,42 @@
+{
+  "defaults": {
+    "mode": "i2v",
+    "width": 720,
+    "height": 1280,
+    "draft": { "width": 480, "height": 832 },
+    "fps": 16,
+    "seconds": 5,
+    "negative": "blurry, low quality, distorted face, extra fingers, deformed hands, subtitles, watermark, text, static frame, morphing",
+    "prompt_suffix": "cinematic lighting, natural motion, vertical 9:16 framing",
+    "out": "clips"
+  },
+  "workflows": {
+    "i2v": { "workflow": "../workflows/i2v_api.json" },
+    "flf2v": { "workflow": "../workflows/flf2v_api.json" },
+    "s2v": { "workflow": "../workflows/s2v_api.json" }
+  },
+  "shots": [
+    {
+      "id": "ep01_s01",
+      "mode": "i2v",
+      "image": "frames/ep01_s01.png",
+      "prompt": "A young woman in a beige coat stops at a rainy crosswalk and slowly turns her head toward the camera, eyes widening in surprise. Slow dolly in.",
+      "seconds": 5
+    },
+    {
+      "id": "ep01_s02",
+      "mode": "flf2v",
+      "image": "frames/ep01_s02_start.png",
+      "end_image": "frames/ep01_s02_end.png",
+      "prompt": "The man steps forward out of the crowd and stops in front of her. Camera pans right following him.",
+      "seconds": 4
+    },
+    {
+      "id": "ep01_s03",
+      "mode": "s2v",
+      "image": "frames/ep01_s03.png",
+      "audio": "audio/ep01_s03.wav",
+      "prompt": "The woman speaks with a trembling voice, holding back tears. Static medium close-up."
+    }
+  ]
+}

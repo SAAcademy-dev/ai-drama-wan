@@ -1,0 +1,27 @@
+ai-dramaskill-wan
+Copyright 2026 yunho0000
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+This project is an add-on for ai-dramaskill (https://github.com/yunho0000/ai-dramaskill)
+and reads the project files that ai-dramaskill produces. It does not include ai-dramaskill code.
+
+No model weights are distributed with this project. The setup script downloads them from
+their publishers on Hugging Face; each model keeps its own license (see README.md and
+skills/wan22-comfyui/models.json). All listed models are under Apache-2.0 or MIT.
+
+The ComfyUI API workflows in skills/wan22-comfyui/workflows/ were written for this project
+using ComfyUI built-in nodes and ComfyUI-GGUF. The dialogue workflow built by talk_run.mjs
+follows the structure of the ComfyUI "Wan2.1 InfiniteTalk" template.

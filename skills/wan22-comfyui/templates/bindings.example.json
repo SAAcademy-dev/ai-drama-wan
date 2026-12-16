@@ -1,0 +1,10 @@
+{
+  "image": ["52", "image"],
+  "prompt": ["6", "text"],
+  "negative": ["7", "text"],
+  "width": ["50", "width"],
+  "height": ["50", "height"],
+  "length": ["50", "length"],
+  "seed": [["57", "noise_seed"], ["58", "noise_seed"]],
+  "filename_prefix": ["61", "filename_prefix"]
+}

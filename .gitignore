@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+*.part
+
+# 작품과 생성 결과는 올리지 않는다
+output/
+clips/
+audio/
+frames/
+*.mp4
+*.wav
+*.flac
+*.mp3
+*.gguf
+*.safetensors
